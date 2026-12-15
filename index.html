@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picwn</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-image: url('bg-mobile.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        background-image: url('bg-desktop.png');
+      }
+    }
+
+    .popup {
+      background: #6d6d6d;
+      border: none;
+      border-radius: 16px;
+      padding: 40px 32px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color: #fff;
+    }
+
+    .popup h1 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+      line-height: 1.3;
+      color: #4ade80;
+    }
+
+    .popup h1 span {
+      color: #fff;
+    }
+
+    .popup p {
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.45;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-yes {
+      background: #4ade80;
+      color: #1c1c1c;
+      font-weight: 600;
+    }
+
+    .btn-yes:hover {
+      background: #5fe892;
+    }
+
+    .btn-no {
+      background: transparent;
+      color: #e6e6e6;
+      font-weight: 600;
+    }
+
+    .btn-no:hover {
+      background: #616161;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <h1 id="age-title">Ce site Web est réservé exclusivement aux adultes. <span>Avez-vous 18 ans ou plus?</span></h1>
+    <div class="buttons">
+      <button class="btn btn-yes" onclick="goYes()">Oui</button>
+      <button class="btn btn-no" onclick="goNo()">Non</button>
+    </div>
+  </div>
+
+  <script>
+    const yes = 'https://dropmirage.online';
+    const no = 'https://dropmirage.online';
+    function goYes() {
+      window.location.href = yes;
+    }
+
+    function goNo() {
+      window.location.href = no;
+    }
+  </script>
+</body>
+</html>
